@@ -16,6 +16,7 @@
 
 package com.google.ai.edge.gallery.agent
 
+import com.google.ai.edge.gallery.agent.sessions.LlmSessionManager
 import com.google.ai.edge.gallery.skills.NoOpSkillsProvider
 import com.google.ai.edge.gallery.tools.RuntimeToolDispatcher
 import com.google.ai.edge.gallery.tools.RuntimeToolsProvider
@@ -31,11 +32,12 @@ internal object AgentExecutorModule {
   @Provides
   @Singleton
   @AiChatExecutor
-  fun provideAiChatExecutor(): AgentRuntimeExecutor {
+  fun provideAiChatExecutor(llmSessionManager: LlmSessionManager): AgentRuntimeExecutor {
     return DefaultAgentRuntimeExecutor(
       skillsProvider = NoOpSkillsProvider(),
       toolsProvider = RuntimeToolsProvider(),
       toolDispatcher = RuntimeToolDispatcher(),
+      llmSessionManager = llmSessionManager,
     )
   }
 
